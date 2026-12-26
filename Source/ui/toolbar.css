@@ -1,0 +1,244 @@
+@-moz-document url("chrome://browser/content/browser.xhtml")
+{
+  :root[bm-theme] {
+    --bm-tabs: linear-gradient(110deg, #edeff3, #e9ebef);
+    --bm-bar: #fff;
+    --bm-ink: #11131a;
+    --bm-line: #bec2cb;
+    --bm-hover: #11152312;
+    --bm-accent: #ff6100;
+    --bm-addr: #fff;
+    --bm-h: 49px;
+    --bm-n: 61px;
+    --toolbar-color: var(--bm-ink) !important;
+    --toolbar-bgcolor: var(--bm-bar) !important;
+    --toolbar-field-color: var(--bm-ink) !important;
+    --toolbar-field-background-color: var(--bm-addr) !important;
+    --toolbar-field-focus-color: var(--bm-ink) !important;
+    --toolbar-field-focus-background-color: var(--bm-addr) !important;
+    --toolbarbutton-icon-fill: var(--bm-ink) !important;
+    --toolbarbutton-hover-background: var(--bm-hover) !important;
+    --tab-min-height: var(--bm-h) !important;
+    --tab-block-margin: 0px !important;
+  }
+  :root[bm-theme="dark"] {
+    --bm-tabs: linear-gradient(105deg, #0e0e16 35%, #260c15 85%, #160d16);
+    --bm-bar: #0e0f17;
+    --bm-ink: #f7f7fa;
+    --bm-line: #40414f;
+    --bm-hover: #ffffff16;
+    --bm-addr: #12131c;
+  }
+  :root[bm-compact] {
+    --bm-h: 36px;
+    --bm-n: 43px;
+  }
+  #tabbrowser-tabbox {
+    position: relative !important;
+  }
+  #bm-view:not([hidden]) {
+    position: absolute !important;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    min-width: 0;
+    min-height: 0;
+  }
+  #bm-view[hidden] {
+    display: none !important;
+  }
+  :root[bm-theme] #navigator-toolbox {
+    background: var(--bm-tabs) !important;
+    color: var(--bm-ink) !important;
+    border-bottom: 1px solid var(--bm-line) !important;
+  }
+  :root[bm-theme] #TabsToolbar {
+    color: var(--bm-ink) !important;
+    background: transparent !important;
+    box-shadow: inset 0 -1px var(--bm-line) !important;
+  }
+  :root[bm-theme] #nav-bar {
+    min-height: var(--bm-n) !important;
+    color: var(--bm-ink) !important;
+    background: var(--bm-bar) !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding-inline: 10px !important;
+  }
+  :root[bm-theme] #nav-bar-customization-target {
+    align-items: center !important;
+  }
+  :root[bm-theme] #nav-bar toolbarbutton.toolbarbutton-1 {
+    color: var(--bm-ink) !important;
+    fill: currentColor !important;
+    padding-inline: 4px !important;
+  }
+  :root[bm-theme] #nav-bar .toolbarbutton-1 > .toolbarbutton-icon,
+  :root[bm-theme] #nav-bar .toolbarbutton-1 > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+    width: 36px !important;
+    height: 36px !important;
+  }
+  :root[bm-theme] #nav-bar .toolbarbutton-1 > .toolbarbutton-badge-stack > .toolbarbutton-icon {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  :root[bm-theme] #nav-bar toolbarspring,
+  :root[bm-theme] #fxa-toolbar-menu-button,
+  :root[bm-theme] #firefox-view-button,
+  :root[bm-theme] .titlebar-spacer[type="pre-tabs"],
+  :root[bm-nohome] #home-button {
+    display: none !important;
+  }
+  :root[bm-theme] #tabbrowser-tabs {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+  }
+  :root[bm-theme] .tabbrowser-tab {
+    color: var(--bm-ink) !important;
+    padding: 0 !important;
+  }
+  :root[bm-theme] .tabbrowser-tab:not([pinned]) {
+    max-width: 245px !important;
+  }
+  :root[bm-theme] .tab-content {
+    padding-inline: 16px 10px !important;
+    font:
+      500 15px "Segoe UI",
+      sans-serif !important;
+  }
+  :root[bm-theme] .tab-background {
+    margin: 2px 0 0 !important;
+    box-shadow: none !important;
+    outline: none !important;
+    border-radius: 12px 12px 0 0 !important;
+  }
+  :root[bm-theme] .tabbrowser-tab:is([selected], [visuallyselected]) .tab-background {
+    background:
+      linear-gradient(90deg, #ff8400, #ff3b00) top/100% 4px no-repeat,
+      var(--bm-bar) !important;
+    border: 1px solid var(--bm-line) !important;
+    border-block: none !important;
+  }
+  :root[bm-theme] .tabbrowser-tab:not([selected], [visuallyselected]):hover .tab-background {
+    background: var(--bm-hover) !important;
+  }
+  :root[bm-theme] .tabbrowser-tab[bm-start] .tab-icon-image {
+    display: block !important;
+    content: url("logo.png") !important;
+    visibility: visible !important;
+  }
+  :root[bm-theme] .tabbrowser-tab[bm-start] .tab-icon-stack {
+    display: grid !important;
+  }
+  :root[bm-theme] .tabbrowser-tab[bm-start] .tab-icon-pending {
+    display: none !important;
+  }
+  :root[bm-theme] .tab-icon-image:not([pinned]) {
+    width: 20px !important;
+    height: 20px !important;
+  }
+  :root[bm-theme] .tab-close-button {
+    color: var(--bm-ink) !important;
+    fill: currentColor !important;
+  }
+  :root[bm-theme] #urlbar-container {
+    margin-inline: 14px !important;
+    --urlbar-container-height: 42px !important;
+    --urlbar-height: 40px !important;
+  }
+  :root[bm-theme] #urlbar:not([open]) .urlbar-background {
+    background-color: var(--bm-addr) !important;
+    border: 1px solid var(--bm-line) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 2px 6px #0001 !important;
+  }
+  :root[bm-theme] #urlbar[focused]:not([open]) .urlbar-background {
+    outline: 2px solid #ff7100 !important;
+    outline-offset: -1px !important;
+  }
+  :root[bm-theme] #urlbar:not([open]) #urlbar-input {
+    color: var(--bm-ink) !important;
+    font-size: 16px !important;
+  }
+  :root[bm-theme] #urlbar:not([open]) #urlbar-input::placeholder {
+    color: var(--bm-ink) !important;
+    opacity: 0.72 !important;
+  }
+  :root[bm-theme] #PanelUI-menu-button {
+    list-style-image: url("dots.svg") !important;
+  }
+  :root[bm-theme] #TabsToolbar .titlebar-buttonbox {
+    align-items: center !important;
+    gap: 8px;
+    margin-inline: 8px 12px;
+  }
+  :root[bm-theme] #TabsToolbar .titlebar-button {
+    appearance: none !important;
+    color: var(--bm-ink) !important;
+    fill: currentColor !important;
+    border-radius: 10px !important;
+    background: var(--bm-hover) !important;
+    width: 52px !important;
+    height: 30px !important;
+    padding: 0 !important;
+  }
+  :root[bm-theme] #TabsToolbar .titlebar-button:hover {
+    background: #8885 !important;
+  }
+  :root[bm-theme] #TabsToolbar .titlebar-close {
+    color: white !important;
+    background: #f81530 !important;
+  }
+  :root[bm-theme] #TabsToolbar .titlebar-close:hover {
+    background: #c5001e !important;
+  }
+  @media (max-width: 900px) {
+    :root[bm-theme] #nav-bar toolbarbutton.toolbarbutton-1 {
+      padding-inline: 0 !important;
+    }
+    :root[bm-theme] #urlbar-container {
+      margin-inline: 5px !important;
+    }
+  }
+}
+:root[bm-theme] .tabbrowser-tab .tab-label,
+:root[bm-theme] .tabbrowser-tab .tab-text,
+:root[bm-theme] .tabbrowser-tab .tab-content {
+  color: var(--bm-ink) !important;
+}
+:root[bm-theme] .tabbrowser-tab .tab-label {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+}
+:root[bm-theme] #nav-bar .toolbarbutton-1 {
+  --toolbarbutton-inner-padding: 8px;
+  --toolbarbutton-icon-size: 20px;
+}
+:root[bm-theme] #nav-bar .toolbarbutton-1 > .toolbarbutton-icon {
+  width: 36px !important;
+  height: 36px !important;
+  padding: 8px !important;
+}
+:root[bm-theme] #urlbar:not([open]) .urlbar-background {
+  border-color: color-mix(in srgb, var(--bm-line) 84%, var(--bm-ink)) !important;
+}
+:root[bm-theme] #urlbar:not([open]) .urlbar-input-container {
+  color: var(--bm-ink) !important;
+  align-items: center !important;
+}
+:root[bm-theme] #urlbar:not([open]) {
+  --urlbar-height: 40px !important;
+}
+:root[bm-compact] #urlbar:not([open]) {
+  --urlbar-height: 33px !important;
+}
+:root[bm-theme] #TabsToolbar .tabbrowser-tab:not([pinned]) .tab-icon-stack {
+  margin-inline-end: 11px !important;
+}
+:root[bm-theme] #TabsToolbar .tabbrowser-tab .tab-close-button {
+  color: var(--bm-ink) !important;
+}
+:root[bm-theme] #TabsToolbar .tabbrowser-tab[bm-start] .tab-icon-image {
+  filter: drop-shadow(0 1px 2px #0004);
+}

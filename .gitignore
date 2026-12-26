@@ -1,0 +1,4 @@
+*.exe
+*.zip
+runtime*/
+__pycache__/

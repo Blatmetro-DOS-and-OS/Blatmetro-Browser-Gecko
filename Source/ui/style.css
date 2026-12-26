@@ -1,0 +1,116 @@
+:host,
+html {
+  --bg: #fff;
+  --text: #0b0c11;
+  --minor: #515566;
+  --card: #fff;
+  --edge: #dcdee5;
+  --line: #b3b9c5;
+  --accent: #c84000;
+  --selected: #ffeadc;
+  --hover: #f1f2f6;
+  --shadow: 0 4px 14px #0001;
+  --grad: linear-gradient(130deg, #ff9700 4%, #ff5500 42%, #ff0022 100%);
+  color: var(--text);
+  background: var(--bg);
+  font:
+    normal 16px/1.35 "Segoe UI",
+    Arial,
+    sans-serif;
+  color-scheme: light;
+}
+:host([data-theme="dark"]),
+html[data-theme="dark"] {
+  --bg: #090a10;
+  --text: #f7f7fa;
+  --minor: #c3c4ce;
+  --card: #15161d;
+  --edge: #34363f;
+  --line: #555965;
+  --accent: #ff921b;
+  --selected: #452008;
+  --hover: #252732;
+  --shadow: 0 6px 24px #0005;
+  color-scheme: dark;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+img,
+svg {
+  display: block;
+  flex-shrink: 0;
+}
+input,
+select,
+button {
+  appearance: none;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+}
+button,
+select,
+summary {
+  cursor: pointer;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55em;
+  border-radius: 10px;
+  transition:
+    background-color 0.12s,
+    filter 0.12s;
+}
+button:hover {
+  background-color: var(--hover);
+}
+button:active {
+  filter: brightness(0.92);
+}
+button:focus-visible,
+select:focus-visible,
+summary:focus-visible {
+  outline: 2px solid #ff7b00;
+  outline-offset: 3px;
+}
+button.primary {
+  color: white;
+  background: var(--grad);
+  border: 0;
+}
+button.primary:hover {
+  filter: brightness(1.09);
+}
+button.outline {
+  border: 1.5px solid var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.44em;
+  font-weight: 700;
+  letter-spacing: -0.043em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+.brandIcon {
+  width: 1.91em;
+  height: 1.91em;
+  filter: drop-shadow(0 1px 1.5px #0003) drop-shadow(0 5px 8px #0002);
+}

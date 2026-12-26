@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" preserveAspectRatio="none">
+ <defs>
+  <linearGradient id="warm" x2="0.15" y2="1">
+   <stop stop-color="#ff8500" stop-opacity=".65"/><stop offset=".46" stop-color="#ff311b" stop-opacity=".22"/><stop offset="1" stop-color="#ff173a" stop-opacity=".02"/>
+  </linearGradient>
+  <linearGradient id="red" x2=".1" y2="1">
+   <stop stop-color="#ff323a" stop-opacity=".36"/><stop offset=".68" stop-color="#ff002c" stop-opacity=".19"/><stop offset="1" stop-color="#f00639" stop-opacity=".06"/>
+  </linearGradient>
+  <linearGradient id="edge"><stop stop-color="#ff7100"/><stop offset=".28" stop-color="#ff2e00"/><stop offset=".43" stop-color="#f60034"/><stop offset=".65" stop-color="#ff7800"/><stop offset=".86" stop-color="#ff9300"/><stop offset="1" stop-color="#ff5500"/></linearGradient>
+  <linearGradient id="lower"><stop stop-color="#ff2a3a" stop-opacity=".3"/><stop offset=".4" stop-color="#ff0d28"/><stop offset="1" stop-color="#ff5243" stop-opacity=".7"/></linearGradient>
+  <path id="a" d="M-5 266Q273 138 490 170C690 191 808 269 1070 200S1452 82 1605 74"/>
+  <path id="b" d="M-5 59C247 66 492 279 712 267S1058 208 1255 148S1491 83 1605 72"/>
+  <path id="c" d="M-5 184C306 77 468 242 815 301S1222 119 1605 136"/>
+  <path id="d" d="M57 304C343 204 568 268 849 306"/>
+  <filter id="glow" x="-10%" y="-70%" width="120%" height="240%"><feGaussianBlur stdDeviation="11"/></filter>
+ </defs>
+ <g fill="url(#warm)"><path d="M-5 266Q273 138 490 170C690 191 808 269 1070 200S1452 82 1605 74V310H-5Z"/></g>
+ <path fill="url(#red)" d="M-5 184C306 77 468 242 815 301S1222 119 1605 136V310H-5Z"/>
+ <path fill="url(#red)" d="M-5 59C247 66 492 279 712 267S1058 208 1255 148S1491 83 1605 72V310H-5Z"/>
+ <g fill="none" stroke="url(#edge)">
+  <g filter="url(#glow)" opacity=".76" stroke-width="10"><use href="#a"/><use href="#b"/></g>
+  <use href="#a" stroke-width="2"/><use href="#b" stroke-width="2.8"/>
+  <g stroke="url(#lower)" stroke-width="1.5"><use href="#c"/><use href="#d"/></g>
+ </g>
+</svg>
